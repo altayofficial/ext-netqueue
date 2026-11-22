@@ -1,0 +1,8 @@
+ARG_ENABLE('netqueue', 'netqueue support', 'no');
+
+if (PHP_NETQUEUE != 'no') {
+	AC_DEFINE('HAVE_NETQUEUE', 1, 'netqueue support enabled');
+
+	EXTENSION('netqueue', 'netqueue.cpp', null, '/DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 /permissive- /std:c++20');
+	ADD_SOURCES(configure_module_dirname + '/classes', 'PacketQueue.cpp', 'netqueue');
+}
