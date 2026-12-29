@@ -70,7 +70,12 @@ static void packet_queue_free(zend_object* std) {
 	zend_object_std_dtor(std);
 }
 
+//PHP 8.1 still declares this handler as returning int
+#if PHP_VERSION_ID >= 80200
 static zend_result packet_queue_count_elements(zend_object* std, zend_long* count) {
+#else
+static int packet_queue_count_elements(zend_object* std, zend_long* count) {
+#endif
 	*count = fetch_queue(std)->count;
 	return SUCCESS;
 }
